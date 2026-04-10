@@ -8,6 +8,7 @@ zf-sample/out/
 # Environment files
 zf-sample/.env
 zf-sample/.env.local
+zf-sample/.env.example
 zf-sample/.env.development.local
 zf-sample/.env.test.local
 zf-sample/.env.production.local

@@ -9,10 +9,10 @@ export const LIANJIA_CONFIG = {
 
   // 移动端配置
   appId: '20161001_android',
-  appSecret: '7df91ff794c67caee14c3dacd5549b35',
+  appSecret: process.env.LIANJIA_APP_SECRET || '7df91ff794c67caee14c3dacd5549b35',
 
   // User-Agent
-  userAgent: 'HomeLink7.7.6; Android 7.0',
+  userAgent: process.env.LIANJIA_USER_AGENT || 'HomeLink7.7.6; Android 7.0',
 
   // API 端点
   endpoints: {
