@@ -1,0 +1,34 @@
+# Dependencies
+zf-sample/node_modules/
+
+# Build output
+zf-sample/.next/
+zf-sample/out/
+
+# Environment files
+zf-sample/.env
+zf-sample/.env.local
+zf-sample/.env.development.local
+zf-sample/.env.test.local
+zf-sample/.env.production.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Cache
+*.tsbuildinfo
+.eslintcache
+
+# Claude
+.claude/settings.local.json

@@ -1,0 +1,141 @@
+# Progress Log
+
+## 2026-04-10 - 租房信息收集器开发
+
+### 项目背景
+用户需要一个新的租房信息收集工具，功能需求：
+- 收集输入：城市、地区、价格区间、租赁类型（合租/整租）、朝向、收集数量
+- 收集来源：安居客、贝壳、链家
+- 输出：JSON/CSV 导出
+- 无需登录认证
+
+### 调研结果
+GitHub 调研发现以下成功案例：
+
+1. **Fast-LianJia-Crawler (298 stars)**
+   - 使用链家内部移动端 API（app.api.lianjia.com）
+   - 无需 cookies，使用 app_secret 生成 token（SHA1 + Base64）
+   - 性能：约10分钟抓取11000+房源
+
+2. **Fang_Scrapy (330 stars)**
+   - 使用 Scrapy 框架
+   - 覆盖 58.com、赶集、链家、安居客、我爱我家
+
+3. **LianJiaScraper (7 stars)**
+   - Spring Boot + JSoup
+   - 支持多城市、Excel/CSV 导出
+
+### 技术方案
+- Next.js API Routes（服务端爬虫，避免 CORS）
+- Cheerio（HTML 解析）
+- 无需 Supabase 存储，仅导出 JSON/CSV
+- 无需用户认证
+
+---
+
+### Task 1: 基础架构 ✅
+
+**已完成:**
+- `src/lib/scrapers/types.ts` - 租房信息类型定义
+- `src/lib/scrapers/config.ts` - 爬虫配置（链家 app_secret、城市 ID 映射等）
+- `src/lib/scrapers/utils.ts` - 工具函数（Token 生成、请求重试、导出 CSV/JSON）
+
+### Task 2: 链家爬虫 ✅
+
+**已完成:**
+- `src/lib/scrapers/lianjia.ts` - 链家爬虫实现
+- 使用移动端 User-Agent
+- 实现 SHA1+Base64 Token 生成
+- HTML 解析提取房源信息
+
+### Task 3: 贝壳爬虫 ✅
+
+**已完成:**
+- `src/lib/scrapers/beike.ts` - 贝壳爬虫实现
+- 使用传统 HTML 爬虫方式
+- 支持城市筛选、区域、价格等
+
+### Task 4: 安居客爬虫 ✅
+
+**已完成:**
+- `src/lib/scrapers/anjuke.ts` - 安居客爬虫实现
+- 使用传统 HTML 爬虫方式
+- 支持价格、租赁类型、朝向筛选
+
+### Task 5: 搜索 API 整合 ✅
+
+**已完成:**
+- `src/app/api/rental/search/route.ts` - 统一搜索入口
+- 并行调用三个平台爬虫
+- 自动去重、合并结果
+- 返回统一格式数据
+
+### Task 6: 前端页面 ✅
+
+**已完成:**
+- `src/app/rental/page.tsx` - 主页面
+- `src/components/rental/SearchForm.tsx` - 搜索表单组件
+- `src/components/rental/ResultsList.tsx` - 结果列表组件
+- 支持城市、区域、价格区间、租赁类型、朝向、数量选择
+- 简洁表格展示结果
+- JSON/CSV 导出功能
+
+### Task 7: 测试和优化 ✅
+
+**已完成:**
+- npm run lint ✅ (无错误)
+- TypeScript 类型检查 ✅ (npx tsc --noEmit 通过)
+- 浏览器测试 /rental 页面 ✅ (页面正常渲染)
+
+**Bug 修复:**
+1. `route.ts` - Promise.race 类型错误：`new Promise<[]>` → `new Promise<RentalListing[]>`
+2. `route.ts` - `allListings: any[]` → `allListings: RentalListing[]`
+3. `route.ts` - 移除冗余的 `slice` 和非空断言
+4. `lianjia.ts` - 补全 priceMax 和 district 筛选逻辑
+5. `lianjia.ts` - 移除未使用的 `getHeaders`、`requestParams`、`cityId` 变量
+6. `beike.ts` - 扩展城市映射（11 → 37 个城市）
+7. `anjuke.ts` - 扩展城市映射（4 → 37 个城市）
+8. `anjuke.ts` - 添加缺失的朝向映射（东南、西南、东北、西北）
+9. 移除 `ResultsList.tsx` 中未使用的 `SOURCE_URLS` 常量
+10. 修复正则表达式 `/s` 标志问题（ES2018+ 问题）
+
+**环境修复:**
+- 安装 ESLint v8 及相关依赖
+- 创建 .eslintrc.json 配置
+- 安装 Tailwind CSS v3（v4 不兼容 Next.js 13）
+- 修复 tsconfig.json 添加 target: "ES2018"
+
+---
+
+### 创建的文件清单
+
+```
+hello-nextjs/src/
+├── lib/scrapers/
+│   ├── types.ts          # 类型定义
+│   ├── config.ts         # 配置文件
+│   ├── utils.ts          # 工具函数
+│   ├── lianjia.ts        # 链家爬虫
+│   ├── beike.ts          # 贝壳爬虫
+│   └── anjuke.ts         # 安居客爬虫
+├── app/
+│   ├── rental/
+│   │   └── page.tsx      # 租房主页
+│   └── api/rental/
+│       └── search/
+│           └── route.ts  # 搜索 API
+└── components/rental/
+    ├── SearchForm.tsx    # 搜索表单
+    └── ResultsList.tsx   # 结果列表
+```
+
+### 注意事项
+
+1. **爬虫限制**: 网站可能有反爬虫机制，实际使用可能需要：
+   - 添加代理 IP
+   - 调整请求间隔
+   - 使用更复杂的 User-Agent
+
+2. **数据准确性**: 爬取的房源信息可能存在时效性问题，建议获取后尽快核实
+
+3. **法律风险**: 请确保爬虫使用符合网站 robots.txt 和服务条款，仅供学习研究
