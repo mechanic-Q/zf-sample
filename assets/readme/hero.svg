@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="300" viewBox="0 0 1200 300"
+     role="img" aria-labelledby="zf-title zf-desc">
+  <title id="zf-title">租房信息收集器 — 聚合三大平台房源</title>
+  <desc id="zf-desc">左侧为项目名与一句话介绍：聚合链家、贝壳、安居客房源，一键导出 JSON 与 CSV。右侧为房源列表示意：价格、租赁类型、朝向筛选条与三条房源记录，每条含小区、户型、价格与来源平台标签。</desc>
+
+  <rect width="1200" height="300" rx="26" fill="#101216"/>
+
+  <!-- ===== 左：标题块 ===== -->
+  <g id="title-block" transform="translate(64 0)">
+    <text x="0" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="16" letter-spacing="2" fill="#4a9eff">LIANJIA · BEIKE · ANJUKE</text>
+
+    <text x="0" y="134" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
+          font-size="44" font-weight="800" fill="#e8ecf2">租房信息收集器</text>
+
+    <text x="0" y="180" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
+          font-size="22" fill="#bfc8d4">聚合三大平台在租房源，按价格、租赁类型、朝向筛选，</text>
+    <text x="0" y="212" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
+          font-size="22" fill="#bfc8d4">一键导出 JSON / CSV。</text>
+
+    <text x="0" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="16" fill="#8b96a5">Next.js · TypeScript · 链家移动端 API（SHA1+Base64 签名）</text>
+  </g>
+
+  <!-- ===== 右：房源列表示意 ===== -->
+  <g id="listing-demo">
+    <rect x="660" y="40" width="476" height="220" rx="10" fill="#191d24" stroke="#2a313c"/>
+    <!-- 筛选条 -->
+    <rect x="680" y="58" width="74" height="26" rx="6" fill="#4a9eff" opacity="0.16"/>
+    <text x="717" y="76" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#4a9eff" text-anchor="middle">整租</text>
+    <rect x="762" y="58" width="74" height="26" rx="6" fill="#4a9eff" opacity="0.16"/>
+    <text x="799" y="76" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#4a9eff" text-anchor="middle">≤6000</text>
+    <rect x="844" y="58" width="74" height="26" rx="6" fill="#4a9eff" opacity="0.16"/>
+    <text x="881" y="76" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#4a9eff" text-anchor="middle">朝南</text>
+    <text x="1116" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#3ddc97" text-anchor="end">导出 CSV</text>
+
+    <!-- 房源行 -->
+    <g font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+      <line x1="680" y1="96" x2="1116" y2="96" stroke="#2a313c"/>
+      <text x="680" y="124" font-size="16" fill="#e8ecf2">云端小区 · 2室1厅 · 朝南</text>
+      <text x="680" y="146" font-size="13" fill="#8b96a5">距地铁 500m · 精装修</text>
+      <text x="960" y="130" font-size="18" font-weight="700" fill="#3ddc97">5,800<tspan font-size="12" font-weight="400"> 元/月</tspan></text>
+      <rect x="1050" y="114" width="52" height="20" rx="5" fill="#4a9eff" opacity="0.14"/>
+      <text x="1076" y="128" font-size="12" fill="#4a9eff" text-anchor="middle">链家</text>
+
+      <line x1="680" y1="160" x2="1116" y2="160" stroke="#2a313c"/>
+      <text x="680" y="188" font-size="16" fill="#e8ecf2">望庭公寓 · 1室1厅 · 朝东</text>
+      <text x="680" y="210" font-size="13" fill="#8b96a5">近软件园 · 拎包入住</text>
+      <text x="960" y="194" font-size="18" font-weight="700" fill="#3ddc97">4,200<tspan font-size="12" font-weight="400"> 元/月</tspan></text>
+      <rect x="1050" y="178" width="52" height="20" rx="5" fill="#f0b429" opacity="0.14"/>
+      <text x="1076" y="192" font-size="12" fill="#f0b429" text-anchor="middle">贝壳</text>
+
+      <line x1="680" y1="224" x2="1116" y2="224" stroke="#2a313c"/>
+    </g>
+  </g>
+</svg>
